@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sumbal 💖</title>
+<style>
+body {
+  background: pink;
+  text-align: center;
+  font-family: Arial;
+  overflow: hidden;
+}
+h1 {
+  color: red;
+  font-size: 40px;
+  margin-top: 100px;
+}
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+#yes {
+  background: red;
+  color: white;
+}
+#no {
+  background: white;
+  color: red;
+  position: absolute;
+}
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+}
+@keyframes float {
+  0% {bottom:0; opacity:1;}
+  100% {bottom:100%; opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Sumbal 💕<br>Will you be my Valentine?</h1>
+<p>You + Me + elevator scenes again 😌<br>Mahd is banned from third wheeling.</p>
+
+<button id="yes" onclick="alert('You are officially mine now 😈❤️')">YES</button>
+<button id="no">NO</button>
+
+<script>
+// Floating hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random()*100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),4000);
+},300);
+
+// Moving NO button
+document.getElementById("no").onmouseover = function() {
+  this.style.left = Math.random()*80 + "vw";
+  this.style.top = Math.random()*80 + "vh";
+};
+</script>
+
+</body>
+</html>
